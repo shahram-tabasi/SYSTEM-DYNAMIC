@@ -91,6 +91,7 @@ export function AppShell({ page, setPage, children }: AppShellProps) {
   const { locale, setLocale, t, dir } = useI18n();
   const { changePassword } = useSecurity();
   const [collapsed, setCollapsed] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [notificationsOpen, setNotificationsOpen] = useState(false);
@@ -175,12 +176,71 @@ export function AppShell({ page, setPage, children }: AppShellProps) {
         </button>
       </aside>
 
+      <AnimatePresence>
+  {mobileMenuOpen && (
+    <>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        onClick={() => setMobileMenuOpen(false)}
+        className="fixed inset-0 z-40 bg-black/60 xl:hidden"
+      />
+
+      <motion.aside
+        initial={{ x: -260 }}
+        animate={{ x: 0 }}
+        exit={{ x: -260 }}
+        transition={{ duration: 0.2 }}
+        className="fixed left-0 top-0 z-50 h-full w-[260px] bg-[#0b131a] border-r border-white/10 px-3 py-5 xl:hidden"
+      >
+
+        <div className="mb-6 flex justify-end">
+          <button
+            onClick={() => setMobileMenuOpen(false)}
+            className="rounded-lg p-2 text-slate-400 hover:text-white"
+          >
+            <XIcon size={20}/>
+          </button>
+        </div>
+
+        <nav className="flex flex-col gap-1">
+
+          {navigation.map((item) => {
+            const Icon = item.icon;
+
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setPage(item.id);
+                  setMobileMenuOpen(false);
+                }}
+                className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm ${
+                  page === item.id
+                    ? 'bg-[#159bdb] text-white'
+                    : 'text-slate-400 hover:bg-white/5'
+                }`}
+              >
+                <Icon size={18}/>
+                {t(item.label)}
+              </button>
+            );
+          })}
+
+        </nav>
+
+      </motion.aside>
+    </>
+  )}
+</AnimatePresence>
+
       <main
         className={`relative min-h-screen transition-[padding] duration-200 ${collapsed ? 'xl:ps-[76px]' : 'xl:ps-[238px]'}`}>
         
         <header className="sticky top-0 z-20 flex h-[68px] items-center gap-3 border-b border-white/[0.075] bg-[#0b131a]/85 px-4 backdrop-blur-xl md:px-7">
           <button
-            onClick={() => setCollapsed(!collapsed)}
+             onClick={() => setMobileMenuOpen(true)}
             className="rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-white xl:hidden"
             aria-label={t('nav.expand')}>
             

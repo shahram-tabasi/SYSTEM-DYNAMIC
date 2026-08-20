@@ -26,16 +26,16 @@ export default function MarkdownRenderer({
         components={{
 
           h1: ({ children }) => (
-            <h1
-              className="
-                font-bnazanin
-                text-3xl
-                font-bold
-                text-white
-                mt-6
-                mb-4
-              "
-            >
+           <h1
+ style={{
+   fontFamily: "BNazanin",
+   fontWeight: "bold"
+ }}
+ className="
+   text-3xl
+   text-white
+ "
+>
               {children}
             </h1>
           ),
